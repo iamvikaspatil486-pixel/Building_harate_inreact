@@ -27,6 +27,7 @@ import ResetPassword from './pages/resetpassword';
 import AirPiano from './pages/airpiano';
 import LoginCard from './pages/logincard';
 import StudyTracker from './pages/app';
+import VikPersonal from "./pages/VikPersonal";
 
 function AppLayout({ session, setSession }) {
   const location = useLocation();
@@ -74,6 +75,7 @@ const currentPath = location.pathname.toLowerCase();
         <Route path="/ViewConfession/:id" element={isLoggedIn ? <ViewConfession /> : <Navigate to="/" replace />} />
       <Route path="/airpiano" element={isLoggedIn ? <AirPiano /> : <Navigate to="/" replace />} />
      <Route path="/studyapp" element={isLoggedIn ? <StudyTracker /> : <Navigate to="/" replace />} />
+    <Route path="/vikpers" element={isLoggedIn ? <VikPersonal /> : <Navigate to="/" replace />} />
 
         {/* Catch-all */}
         <Route path="*" element={<Navigate to={isLoggedIn ? "/home" : "/"} replace />} />
